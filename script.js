@@ -478,8 +478,8 @@ nn.on("load", () => {
     loadSprite("grass-sharp-l", "media/platforms/grass/grass-sharp-r.png");
     loadSprite("grass-sharp-r", "media/platforms/grass/grass-sharp-l.png");
     loadSprite("grass-sharp", "media/platforms/grass/grass-sharp.png");
-    loadSprite("thornBush", "media/obstacles/thorn-bush.png");
-    loadSprite("dog", "media/enemies/dog.png");
+    loadSprite("thornBush", "media/obstacles/thorn-bush-outline.png");
+    loadSprite("dog", "media/enemies/dog-outline.png");
     loadSprite("background", "media/backgrounds/land-bg.png");
 
     // Set Background //
@@ -575,8 +575,8 @@ nn.on("load", () => {
   scene("water", () => {
     resetPlayer();
     // Load Sprites //
-    loadSprite("seaweed", "media/obstacles/seaweed.png");
-    loadSprite("pufferfish", "media/enemies/pufferfish.png");
+    loadSprite("seaweed", "media/obstacles/seaweed-outline.png");
+    loadSprite("pufferfish", "media/enemies/pufferfish-outline.png");
     loadSprite("sand-round", "media/platforms/sand/sand-round.png");
     loadSprite("sand-sharp-l", "media/platforms/sand/sand-sharp-r.png");
     loadSprite("sand-sharp-r", "media/platforms/sand/sand-sharp-l.png");
