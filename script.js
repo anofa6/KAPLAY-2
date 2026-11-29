@@ -16,6 +16,9 @@ nn.on("load", () => {
   loadSprite("postalOfficeClosed", "media/sprites/post-office-closed.png");
   loadSprite("postalOfficeOpen", "media/sprites/post-office-open.png");
 
+  // Load Fonts //
+  loadFont("font", "media/fonts/font.ttf");
+
   // Start Background Music //
   const music = play("soundtrack", {
     loop: true,
@@ -302,28 +305,39 @@ nn.on("load", () => {
   }
 
   scene("start", () => {
+    loadSprite("startBtn", "media/buttons/play-button.png");
+    loadSprite("musicPlayBtn", "media/buttons/music-play-button.png");
+    loadSprite("musicMuteBtn", "media/buttons/music-mute-button.png");
+
     timer.opacity = 0;
     packageCounter.opacity = 0;
     player.opacity = 0;
     setCursor("default");
     player.pos = vec2(0, 0);
     add([
-      rect(800, 80),
-      pos(width() / 2 - 400, 50),
-      color(255, 0, 255),
+      text("Postal Rescue", {
+        align: "center",
+        width: 1000,
+        size: 90,
+        font: "font",
+      }),
+      pos(width() / 2 - 500, 100),
+      color(177, 43, 189),
       fixed(),
     ]);
     add([
-      rect(400, 80),
-      pos(width() / 2 - 200, height() / 2 + 75),
+      sprite("startBtn"),
+      scale(1 / 5),
+      pos(width() / 2 - 250, height() / 2 + 75),
       color(255, 0, 255),
       area(),
       "play",
       fixed(),
     ]);
-    add([
-      rect(400, 80),
-      pos(width() / 2 - 200, height() / 2 + 200),
+    const musicBtn = add([
+      sprite("musicPlayBtn"),
+      scale(1 / 5),
+      pos(width() / 2 + 75, height() / 2 + 75),
       color(255, 0, 255),
       area(),
       "music",
@@ -335,7 +349,13 @@ nn.on("load", () => {
     });
 
     onClick("music", () => {
-      music.paused = !music.paused;
+      if (music.paused) {
+        music.paused = false;
+        musicBtn.sprite = "musicMuteBtn";
+      } else {
+        music.paused = true;
+        musicBtn.sprite = "musicPlayBtn";
+      }
     });
   });
 
@@ -362,7 +382,7 @@ nn.on("load", () => {
     add([sprite("background"), pos(-1000, -1000), z(-10)]);
 
     // Set Package Counter //
-    packageCounter.value = 0; //3;
+    packageCounter.value = 3;
     packageCounter.text = `Remaining Packages: ${packageCounter.value}`;
 
     // Add Platforms //
@@ -404,8 +424,8 @@ nn.on("load", () => {
     }
     obstacleArr[0][0] = "p";
     let packagesNeeded = packageCounter.value;
-    let obstaclesNeeded = 0; //8;
-    let enemiesNeeded = 0; //15;
+    let obstaclesNeeded = 8;
+    let enemiesNeeded = 15;
 
     while (packagesNeeded || obstaclesNeeded || enemiesNeeded) {
       let randomLevel = randi(numLevels);
@@ -466,7 +486,7 @@ nn.on("load", () => {
     add([sprite("background"), pos(-1000, -1000), z(-10)]);
 
     // Set Package Counter //
-    packageCounter.value = 0; //3;
+    packageCounter.value = 3;
     packageCounter.text = `Remaining Packages: ${packageCounter.value}`;
 
     // Add Platforms //
@@ -503,8 +523,8 @@ nn.on("load", () => {
     let obstacleArr = [[], [], [], [], [], [], []];
     obstacleArr[0][0] = "p";
     let packagesNeeded = packageCounter.value;
-    let obstaclesNeeded = 0; //8;
-    let enemiesNeeded = 0; //15;
+    let obstaclesNeeded = 8;
+    let enemiesNeeded = 15;
 
     while (packagesNeeded || obstaclesNeeded || enemiesNeeded) {
       let randomLevel = randi(numLevels);
@@ -566,7 +586,7 @@ nn.on("load", () => {
     // Set Background //
     add([sprite("background"), pos(-1000, -1000), z(-10)]);
     // Set Package Counter //
-    packageCounter.value = 0; //3;
+    packageCounter.value = 3;
     packageCounter.text = `Remaining Packages: ${packageCounter.value}`;
 
     // Add Platforms //
@@ -604,8 +624,8 @@ nn.on("load", () => {
     obstacleArr[0][0] = "p";
 
     let packagesNeeded = packageCounter.value;
-    let obstaclesNeeded = 0; //8;
-    let enemiesNeeded = 0; //15;
+    let obstaclesNeeded = 8;
+    let enemiesNeeded = 15;
 
     while (packagesNeeded || obstaclesNeeded || enemiesNeeded) {
       let randomLevel = randi(numLevels);
@@ -657,6 +677,7 @@ nn.on("load", () => {
   });
 
   scene("end", () => {
+    loadSprite("backBtn", "media/buttons/back-button.png");
     timer.opacity = 0;
     packageCounter.opacity = 0;
     setGravity(0);
@@ -665,9 +686,14 @@ nn.on("load", () => {
     setCursor("default");
     player.pos = vec2(0, 0);
     add([
-      rect(800, 80),
-      pos(width() / 2 - 400, 50),
-      color(255, 0, 255),
+      text("Postal Rescue", {
+        align: "center",
+        width: 1000,
+        size: 90,
+        font: "font",
+      }),
+      pos(width() / 2 - 500, 100),
+      color(177, 43, 189),
       fixed(),
     ]);
     add([
@@ -678,8 +704,9 @@ nn.on("load", () => {
     timer.value = 0;
 
     add([
-      rect(400, 80),
-      pos(width() / 2 - 200, height() / 2 + 150),
+      sprite("backBtn"),
+      scale(1 / 5),
+      pos(width() / 2 - 90, height() / 2 + 100),
       color(255, 0, 255),
       area(),
       "back",
@@ -687,7 +714,7 @@ nn.on("load", () => {
     ]);
 
     onClick("back", () => {
-      go("end");
+      go("start");
     });
   });
 
