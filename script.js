@@ -316,12 +316,12 @@ nn.on("load", () => {
 
     setBackground(255, 255, 255);
 
-    for (let i = 1; i < 5; i++) {
+    for (let i = 0; i < 5; i++) {
       loadSprite(`panel${i}`, `media/images/panel${i}.png`);
     }
-    let num = 1;
+    let num = 0;
     const panel = add([
-      sprite("panel1"),
+      sprite("panel0"),
       scale(1 / 4.5),
       fixed(),
       anchor("center"),
